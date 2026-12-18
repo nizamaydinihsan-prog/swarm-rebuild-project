@@ -1,0 +1,12 @@
+
+{
+  "manifest_version": 3,
+  "name": "Swarm Rebuild",
+  "version": "1.0.0",
+  "description": "A learning project to recreate a swarm cursor animation.",
+  "permissions": [],
+  "host_permissions": [],
+  "action": {
+    "default_title": "Swarm Rebuild"
+  }
+}
