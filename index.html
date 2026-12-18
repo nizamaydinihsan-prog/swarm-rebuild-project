@@ -4,151 +4,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWARM | Trading Journal</title>
+<title>LERI CANDLESTIK | Trading Journal</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: #080d14;
-  color: #e9f1f5;
+  background: #050b19;
+  color: #eaf5ff;
   font-family: Arial, sans-serif;
-  padding: 20px;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 header {
-  border-bottom: 1px solid #263b45;
-  padding: 15px 0 25px;
+  padding: 25px;
+  border-bottom: 1px solid #12345a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-  color: #54e6ac;
-  font-size: 30px;
+  color: #35caff;
+  font-size: 21px;
   font-weight: bold;
-  letter-spacing: 5px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #009dff;
 }
 
-.subtitle {
-  color: #82939c;
-  margin-top: 8px;
+.status {
+  color: #42eaff;
   font-size: 12px;
 }
 
 .container {
-  max-width: 1000px;
-  margin: 25px auto;
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
 }
 
-h2 {
-  font-size: 17px;
-  margin-bottom: 18px;
+h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #819bb8;
+  margin-bottom: 25px;
 }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
 }
 
 .card {
-  background: #111c26;
-  border: 1px solid #263b45;
+  background: linear-gradient(145deg,#0c1b35,#091326);
+  border: 1px solid #164b79;
   border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 15px;
+  padding: 20px;
+  box-shadow: 0 0 15px #007bff15;
 }
 
-.stat-label {
-  color: #899ca6;
-  font-size: 12px;
+.card p {
+  color: #8caacb;
+  font-size: 13px;
 }
 
-.stat-value {
-  color: #54e6ac;
-  font-size: 22px;
-  font-weight: bold;
+.card h2 {
   margin-top: 12px;
+  color: #46cfff;
+  font-size: 24px;
 }
 
-input, select, textarea {
+.section {
+  margin-top: 25px;
+}
+
+.section h3 {
+  margin-bottom: 15px;
+  color: #65d9ff;
+}
+
+.chart {
+  height: 210px;
   width: 100%;
-  background: #080d14;
-  border: 1px solid #344650;
-  color: white;
-  border-radius: 7px;
-  padding: 13px;
-  margin: 7px 0 14px;
-  font-size: 14px;
 }
 
-label {
-  color: #a8b9c1;
-  font-size: 12px;
-}
-
-button {
-  background: #54e6ac;
-  color: #08130f;
-  border: none;
-  padding: 13px 18px;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
+canvas {
+  width: 100%;
+  height: 100%;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
   min-width: 650px;
-  font-size: 12px;
 }
 
 th, td {
-  padding: 13px 10px;
-  border-bottom: 1px solid #293b45;
+  padding: 14px;
+  border-bottom: 1px solid #173554;
   text-align: left;
+  font-size: 13px;
 }
 
 th {
-  color: #54e6ac;
-  background: #173b43;
+  color: #50cfff;
 }
 
 .table-wrap {
   overflow-x: auto;
 }
 
-.green {
-  color: #54e6ac;
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  background: #071326;
+  border: 1px solid #18528a;
+  border-radius: 7px;
+  color: white;
 }
 
-.red {
-  color: #ff6b75;
+button {
+  background: #087bdb;
+  color: white;
+  border: 1px solid #49caff;
+  border-radius: 7px;
+  padding: 12px 20px;
+  cursor: pointer;
+  box-shadow: 0 0 12px #008cff55;
 }
 
-#swarm {
+button:hover {
+  background: #00aaff;
+}
+
+.positive {
+  color: #42e8ff;
+}
+
+.negative {
+  color: #ff668e;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #66809e;
+  font-size: 12px;
+}
+
+#particles {
   position: fixed;
-  pointer-events: none;
   inset: 0;
-  z-index: 999;
+  pointer-events: none;
+  z-index: 10;
 }
 
-.dot {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: #54e6ac;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #54e6ac;
-}
-
-@media (min-width: 700px) {
+@media(max-width:700px) {
   .stats {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2,1fr);
+  }
+  h1 {
+    font-size: 23px;
   }
 }
 </style>
@@ -156,63 +182,54 @@ th {
 
 <body>
 
-<div id="swarm"></div>
+<canvas id="particles"></canvas>
 
 <header>
-  <div class="logo">SWARM.</div>
-  <div class="subtitle">
-    TRADING JOURNAL | PERFORMANCE TRACKER
-  </div>
+  <div class="logo">LERI CANDLESTIK</div>
+  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
-<main class="container">
+<div class="container">
 
-  <section class="card">
-    <h2>OVERVIEW</h2>
-    <div class="stats">
+<h1>Trading Dashboard</h1>
+<p class="subtitle">Discipline • Consistency • Progress</p>
 
-      <div>
-        <div class="stat-label">INITIAL BALANCE</div>
-        <div class="stat-value" id="initial">Rp0</div>
-      </div>
+<div class="stats">
+  <div class="card">
+    <p>STARTING BALANCE</p>
+    <h2 id="starting">Rp 0</h2>
+  </div>
 
-      <div>
-        <div class="stat-label">TOTAL TRADES</div>
-        <div class="stat-value" id="total">0</div>
-      </div>
+  <div class="card">
+    <p>CURRENT BALANCE</p>
+    <h2 id="balance">Rp 0</h2>
+  </div>
 
-      <div>
-        <div class="stat-label">WIN RATE</div>
-        <div class="stat-value" id="winrate">0%</div>
-      </div>
+  <div class="card">
+    <p>TOTAL TRADES</p>
+    <h2 id="total">0</h2>
+  </div>
 
-      <div>
-        <div class="stat-label">NET PROFIT</div>
-        <div class="stat-value" id="profit">Rp0</div>
-      </div>
+  <div class="card">
+    <p>WIN RATE</p>
+    <h2 id="winrate">0%</h2>
+  </div>
+</div>
 
-    </div>
-  </section>
+<div class="section card">
+  <h3>Balance Performance</h3>
+  <div class="chart">
+    <canvas id="chart"></canvas>
+  </div>
+</div>
 
-  <section class="card">
-    <h2>ACCOUNT SETTINGS</h2>
-    <label>Modal awal (Rupiah)</label>
-    <input type="number" id="capital"
-      placeholder="Contoh: 1000000">
+<div class="section card">
+  <h3>New Trading Entry</h3>
 
-    <button onclick="setCapital()">
-      SAVE CAPITAL
-    </button>
-  </section>
-
-  <section class="card">
-    <h2>NEW TRADING JOURNAL</h2>
-
-    <label>Tanggal</label>
-    <input type="date" id="date">
+  <form id="tradeForm">
 
     <label>Pair</label>
-    <input id="pair" placeholder="XAUUSD / BTCUSD">
+    <input id="pair" placeholder="Contoh: XAUUSD" required>
 
     <label>Position</label>
     <select id="position">
@@ -220,224 +237,199 @@ th {
       <option>SELL</option>
     </select>
 
-    <label>Session</label>
-    <select id="session">
-      <option>ASIA</option>
-      <option>LONDON</option>
-      <option>NEW YORK</option>
-    </select>
-
-    <label>Setup</label>
-    <input id="setup" placeholder="OB / FVG / SND">
-
-    <label>Lot</label>
-    <input type="number" id="lot" step="any"
-      placeholder="0.01">
-
-    <label>Risk Reward</label>
-    <input id="rr" placeholder="1:2">
-
     <label>Result (Rupiah)</label>
-    <input type="number" id="result"
-      placeholder="Profit positif, loss negatif">
+    <input id="result" type="number" placeholder="Contoh: 50000" required>
 
-    <label>Psychology & Evaluation</label>
-    <textarea id="psychology"
-      placeholder="Apa alasan entry? Bagaimana kondisi psikologi?"></textarea>
+    <label>Psychology / Notes</label>
+    <textarea id="notes" placeholder="Apa yang kamu pelajari dari trade ini?"></textarea>
 
-    <button onclick="saveTrade()">
-      SAVE JOURNAL
-    </button>
-  </section>
+    <button type="submit">+ SAVE TRADE</button>
+  </form>
+</div>
 
-  <section class="card">
-    <h2>TRADING HISTORY</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>DATE</th>
-            <th>PAIR</th>
-            <th>POSITION</th>
-            <th>SETUP</th>
-            <th>R:R</th>
-            <th>RESULT</th>
-          </tr>
-        </thead>
-        <tbody id="history"></tbody>
-      </table>
-    </div>
-  </section>
+<div class="section card">
+  <h3>Trading History</h3>
 
-</main>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>DATE</th>
+          <th>PAIR</th>
+          <th>POSITION</th>
+          <th>RESULT</th>
+          <th>PSYCHOLOGY</th>
+        </tr>
+      </thead>
+      <tbody id="history"></tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  LERI CANDLESTIK © 2026 | BUILT WITH DISCIPLINE
+</footer>
 
 <script>
-let trades = JSON.parse(
-  localStorage.getItem("swarmTrades") || "[]"
-);
+let trades = JSON.parse(localStorage.getItem("trades") || "[]");
 
-let capital = Number(
-  localStorage.getItem("swarmCapital") || 0
-);
+const money = n => "Rp " + Number(n).toLocaleString("id-ID");
 
-function setCapital() {
-  const value = Number(
-    document.getElementById("capital").value
-  );
+function render() {
+  let wins = trades.filter(t => t.result > 0).length;
+  let total = trades.length;
+  let balance = trades.reduce((a,t) => a + t.result, 0);
 
-  if (value < 0 || !Number.isFinite(value)) {
-    alert("Masukkan modal yang valid!");
-    return;
-  }
-
-  capital = value;
-  localStorage.setItem("swarmCapital", capital);
-  updateDashboard();
-}
-
-function saveTrade() {
-  const pair = document.getElementById("pair").value;
-  const result = Number(
-    document.getElementById("result").value
-  );
-
-  if (!pair || document.getElementById("result").value === "") {
-    alert("Lengkapi pair dan hasil trading!");
-    return;
-  }
-
-  const trade = {
-    date: document.getElementById("date").value,
-    pair: pair,
-    position: document.getElementById("position").value,
-    session: document.getElementById("session").value,
-    setup: document.getElementById("setup").value,
-    lot: document.getElementById("lot").value,
-    rr: document.getElementById("rr").value,
-    result: result,
-    psychology: document.getElementById("psychology").value
-  };
-
-  trades.push(trade);
-
-  localStorage.setItem(
-    "swarmTrades",
-    JSON.stringify(trades)
-  );
-
-  updateDashboard();
-  alert("Journal saved!");
-
-  document.getElementById("pair").value = "";
-  document.getElementById("result").value = "";
-  document.getElementById("setup").value = "";
-  document.getElementById("lot").value = "";
-  document.getElementById("rr").value = "";
-  document.getElementById("psychology").value = "";
-}
-
-function updateDashboard() {
-  const wins = trades.filter(t => t.result > 0).length;
-  const total = trades.length;
-  const profit = trades.reduce(
-    (sum, t) => sum + t.result, 0
-  );
-
-  const winrate = total
-    ? (wins / total * 100).toFixed(2)
-    : 0;
-
-  const money = value =>
-    "Rp" + value.toLocaleString("id-ID");
-
-  document.getElementById("initial").textContent =
-    money(capital);
-
-  document.getElementById("total").textContent =
-    total;
-
+  document.getElementById("starting").textContent = money(0);
+  document.getElementById("balance").textContent = money(balance);
+  document.getElementById("total").textContent = total;
   document.getElementById("winrate").textContent =
-    winrate + "%";
-
-  document.getElementById("profit").textContent =
-    money(profit);
-
-  document.getElementById("profit").className =
-    "stat-value " + (profit >= 0 ? "green" : "red");
-
-  document.getElementById("capital").value = capital;
+    (total ? (wins/total*100).toFixed(1) : 0) + "%";
 
   document.getElementById("history").innerHTML =
     trades.map(t => `
       <tr>
-        <td>${escapeHTML(t.date)}</td>
+        <td>${t.date}</td>
         <td>${escapeHTML(t.pair)}</td>
-        <td>${escapeHTML(t.position)}</td>
-        <td>${escapeHTML(t.setup)}</td>
-        <td>${escapeHTML(t.rr)}</td>
-        <td class="${t.result >= 0 ? 'green' : 'red'}">
+        <td>${t.position}</td>
+        <td class="${t.result >= 0 ? 'positive':'negative'}">
           ${money(t.result)}
         </td>
+        <td>${escapeHTML(t.notes)}</td>
       </tr>
     `).join("");
-}
 
-function money(value) {
-  return "Rp" + value.toLocaleString("id-ID");
+  localStorage.setItem("trades", JSON.stringify(trades));
+  drawChart();
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]
-  );
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  }[c]));
 }
 
-// Swarm cursor animation
-const swarm = document.getElementById("swarm");
+document.getElementById("tradeForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  trades.push({
+    date: new Date().toLocaleDateString("id-ID"),
+    pair: document.getElementById("pair").value,
+    position: document.getElementById("position").value,
+    result: Number(document.getElementById("result").value),
+    notes: document.getElementById("notes").value
+  });
+
+  e.target.reset();
+  render();
+});
+
+function drawChart() {
+  const c = document.getElementById("chart");
+  const ctx = c.getContext("2d");
+
+  c.width = c.clientWidth * devicePixelRatio;
+  c.height = c.clientHeight * devicePixelRatio;
+  ctx.scale(devicePixelRatio,devicePixelRatio);
+
+  const w = c.clientWidth;
+  const h = c.clientHeight;
+
+  ctx.clearRect(0,0,w,h);
+
+  let values = [0];
+  trades.forEach(t => values.push(values[values.length-1]+t.result));
+
+  let min = Math.min(0,...values);
+  let max = Math.max(1,...values);
+  let range = max-min || 1;
+
+  ctx.strokeStyle = "#16416b";
+  ctx.lineWidth = 1;
+
+  for(let i=0;i<4;i++) {
+    let y = i*h/3;
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(w,y);
+    ctx.stroke();
+  }
+
+  ctx.beginPath();
+
+  values.forEach((v,i) => {
+    let x = values.length === 1 ? 0 : i*w/(values.length-1);
+    let y = h-((v-min)/range)*(h-20)-10;
+    if(i===0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+
+  ctx.strokeStyle = "#16cfff";
+  ctx.lineWidth = 3;
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = "#00aaff";
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+window.addEventListener("resize",drawChart);
+
+/* SWARM CURSOR PARTICLES */
+const canvas = document.getElementById("particles");
+const pctx = canvas.getContext("2d");
+
 let dots = [];
+let mouse = {x:-100,y:-100};
 
-for (let i = 0; i < 12; i++) {
-  const dot = document.createElement("div");
-  dot.className = "dot";
-  swarm.appendChild(dot);
-  dots.push({ element: dot, x: 0, y: 0 });
+function resizeParticles() {
+  canvas.width = innerWidth * devicePixelRatio;
+  canvas.height = innerHeight * devicePixelRatio;
+  pctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
 }
 
-let mouseX = 0;
-let mouseY = 0;
+resizeParticles();
+window.addEventListener("resize",resizeParticles);
 
-document.addEventListener("pointermove", e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
+window.addEventListener("pointermove",e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+
+  for(let i=0;i<3;i++) {
+    dots.push({
+      x:mouse.x,
+      y:mouse.y,
+      life:1,
+      size:Math.random()*3+1
+    });
+  }
 });
 
 function animate() {
-  let x = mouseX;
-  let y = mouseY;
+  pctx.clearRect(0,0,innerWidth,innerHeight);
 
-  dots.forEach(dot => {
-    dot.x += (x - dot.x) * 0.25;
-    dot.y += (y - dot.y) * 0.25;
+  dots.forEach(d => {
+    d.life -= 0.025;
+    d.x += (mouse.x-d.x)*0.025;
+    d.y += (mouse.y-d.y)*0.025;
 
-    dot.element.style.left = dot.x + "px";
-    dot.element.style.top = dot.y + "px";
-
-    x = dot.x;
-    y = dot.y;
+    pctx.beginPath();
+    pctx.arc(d.x,d.y,d.size,0,Math.PI*2);
+    pctx.fillStyle = `rgba(35,190,255,${d.life})`;
+    pctx.shadowBlur = 12;
+    pctx.shadowColor = "#00aaff";
+    pctx.fill();
   });
 
+  pctx.shadowBlur = 0;
+  dots = dots.filter(d => d.life>0);
   requestAnimationFrame(animate);
 }
 
 animate();
-updateDashboard();
+render();
 </script>
 
 </body>
